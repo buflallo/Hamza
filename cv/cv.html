@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hamza Lachkar · CV</title>
+<!-- Source of public/cv.pdf. Render with: node cv/render.mjs
+     Public copy: no phone number. Keep claims in step with src/data/content.js.
+     No named components of the AZUL stack beyond Kubernetes and OpenStack. -->
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.6pt/1.42 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
+  h1 { font-size: 21pt; letter-spacing: .04em; }
+  .title { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: #444; margin-top: 2px; }
+  .contact { margin-top: 6px; color: #333; }
+  .contact a { color: inherit; text-decoration: none; }
+  .summary { margin-top: 10px; }
+  h2 { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1.2px solid #1b1b1b;
+       padding-bottom: 2px; margin: 14px 0 7px; }
+  .org { font-weight: 700; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .role { font-weight: 600; margin-top: 6px; }
+  .when { color: #444; white-space: nowrap; padding-left: 12px; }
+  ul { margin: 3px 0 0 14px; }
+  li { margin-bottom: 2.5px; }
+  .edu + .edu { margin-top: 6px; }
+  .muted { color: #444; }
+  table { border-collapse: collapse; }
+  td { vertical-align: top; padding: 1.5px 0; }
+  td:first-child { font-weight: 700; width: 78px; }
+</style>
+</head>
+<body>
+  <h1>HAMZA LACHKAR</h1>
+  <div class="title">Platform &amp; backend engineer · Python, Kubernetes, OpenStack</div>
+  <div class="contact">
+    Meknes, Morocco · <a href="mailto:ha.lachqar@gmail.com">ha.lachqar@gmail.com</a> ·
+    <a href="https://hlachkar.mooo.com">hlachkar.mooo.com</a> ·
+    <a href="https://www.linkedin.com/in/hamza-lachqar/">linkedin.com/in/hamza-lachqar</a> ·
+    <a href="https://github.com/buflallo">github.com/buflallo</a>
+  </div>
+
+  <p class="summary">
+    Platform and backend engineer. I built the app platform, managed databases, networking, object storage
+    and identity services of AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, which
+    opened to public beta in June 2026. I design Python control planes on Kubernetes and OpenStack, and
+    write every architecture decision down.
+  </p>
+
+  <h2>Experience</h2>
+  <div class="row"><span class="org">AZUL Cloud · College of Computing, Mohammed VI Polytechnic University (UM6P)</span><span class="when">Benguerir</span></div>
+
+  <div class="row role"><span>Backend developer</span><span class="when">Nov 2025 – Oct 2026</span></div>
+  <ul>
+    <li>Built 5 of the platform’s services on a five-person team: app platform, managed databases, networking, object storage and IAM.</li>
+    <li>Proposed and built the move from app hosting to CI/CD: deployment templates rendered by the Django control plane and delivered through GitOps, with a task queue carrying releases and events so nothing is lost on a restart.</li>
+    <li>Built managed PostgreSQL and MongoDB on Kubernetes operators: provisioning, storage resize, scaling, hibernate and resume, and teardown. Isolated tenant networks with network policy.</li>
+    <li>Built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
+    <li>Designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, and per-organization provider credentials in a secrets manager. It mirrors Kubernetes RBAC and OpenStack roles, so tenants share resources without extra load on the infrastructure.</li>
+    <li>Redesigned tenant onboarding: replaced the saga with an activation coordinator that has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states.</li>
+    <li>Built the team’s central documentation, published from every repository by a scheduled CI job. Wrote 22 architecture decision records.</li>
+  </ul>
+
+  <div class="row role"><span>Backend intern</span><span class="when">Nov 2024 – Apr 2025</span></div>
+  <ul>
+    <li>Built the platform’s first version: apps from source to running on Kubernetes (deployments, services, ingress), built with cloud-native buildpacks, with build and runtime logs and a web terminal into each app.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="edu">
+    <div class="row"><span class="org">1337 Coding School (42 network)</span><span class="when">2021 – 2024, Jun – Oct 2025</span></div>
+    <div class="muted">Inception-of-Things (K3s, K3d, Argo CD), Cloud-1 (Ansible), Cybersecurity piscine, Minishell, Webserv, cub3D, ft_transcendence.</div>
+  </div>
+  <div class="edu">
+    <div class="row"><span class="org">Licence Technique (bachelor’s degree), Faculty of Sciences and Techniques (FST), Fès</span><span class="when">2018 – 2021</span></div>
+  </div>
+
+  <h2>Skills</h2>
+  <table>
+    <tr><td>Backend</td><td>Python, Django, DRF, Celery, PostgreSQL, MongoDB, Redis, RabbitMQ, REST APIs, pytest</td></tr>
+    <tr><td>Platform</td><td>Kubernetes, OpenStack, Helm, Argo CD (GitOps), Docker, Ansible, GitLab CI, Linux</td></tr>
+    <tr><td>Security</td><td>Multi-tenant isolation, RBAC, policy-based authorization, secrets management, network policy</td></tr>
+    <tr><td>Design</td><td>Bounded contexts, reconcile loops, idempotent APIs, transactional outbox, ADRs</td></tr>
+    <tr><td>Also</td><td>React, TypeScript, Vue, C</td></tr>
+    <tr><td>Languages</td><td>Darija (native) · Arabic (C1) · English (B2) · French (B2)</td></tr>
+  </table>
+</body>
+</html>
