@@ -7,16 +7,16 @@
      Public copy: no phone number. Keep claims in step with src/data/content.js.
      No named components of the AZUL stack beyond Kubernetes and OpenStack. -->
 <style>
-  @page { size: A4; margin: 14mm 15mm; }
+  @page { size: A4; margin: 12mm 14mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 9.6pt/1.42 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
+  body { font: 9.3pt/1.38 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
   h1 { font-size: 21pt; letter-spacing: .04em; }
   .title { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: #444; margin-top: 2px; }
   .contact { margin-top: 6px; color: #333; }
   .contact a { color: inherit; text-decoration: none; }
   .summary { margin-top: 10px; }
   h2 { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1.2px solid #1b1b1b;
-       padding-bottom: 2px; margin: 14px 0 7px; }
+       padding-bottom: 2px; margin: 11px 0 6px; }
   .org { font-weight: 700; }
   .row { display: flex; justify-content: space-between; align-items: baseline; }
   .role { font-weight: 600; margin-top: 6px; }
@@ -24,6 +24,7 @@
   ul { margin: 3px 0 0 14px; }
   li { margin-bottom: 2.5px; }
   .edu + .edu { margin-top: 6px; }
+  ul + .row:not(.role) { margin-top: 9px; }
   .muted { color: #444; }
   table { border-collapse: collapse; }
   td { vertical-align: top; padding: 1.5px 0; }
@@ -36,7 +37,7 @@
   <div class="contact">
     Meknes, Morocco · <a href="mailto:ha.lachqar@gmail.com">ha.lachqar@gmail.com</a> ·
     <a href="https://hlachkar.mooo.com">hlachkar.mooo.com</a> ·
-    <a href="https://www.linkedin.com/in/hamza-lachqar/">linkedin.com/in/hamza-lachqar</a> ·
+    <a href="https://www.linkedin.com/in/hamza-lachkar/">linkedin.com/in/hamza-lachkar</a> ·
     <a href="https://github.com/buflallo">github.com/buflallo</a>
   </div>
 
@@ -44,10 +45,18 @@
     Platform and backend engineer. I built the app platform, managed databases, networking, object storage
     and identity services of AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, which
     opened to public beta in June 2026. I design Python control planes on Kubernetes and OpenStack, and
-    write every architecture decision down.
+    write every architecture decision down. Now co-founder and CTO of RoketLead, on Google Cloud.
   </p>
 
   <h2>Experience</h2>
+  <div class="row"><span class="org">RoketLead · Affiliate platform for Moroccan e-commerce (pre-launch)</span><span class="when">Morocco</span></div>
+  <div class="row role"><span>Co-founder &amp; CTO</span><span class="when">Nov 2026 – present</span></div>
+  <ul>
+    <li>Co-founded a platform where shops pay creators a commission on the sales they bring in: merchant, creator and admin spaces, a cashier screen, offers and partnerships, and commission tracking.</li>
+    <li>Own the architecture, security and technical decisions (ADRs): React 19 and TypeScript front end, Node.js and Express API on Google Cloud Run, Firebase Auth and Firestore, releases through Cloud Build, API documented in OpenAPI.</li>
+    <li>Interface in French and Arabic with right-to-left layout, tested with Vitest and Playwright on desktop and phone. I direct AI coding agents (Claude Code) and review every change.</li>
+  </ul>
+
   <div class="row"><span class="org">AZUL Cloud · College of Computing, Mohammed VI Polytechnic University (UM6P)</span><span class="when">Benguerir</span></div>
 
   <div class="row role"><span>Backend developer</span><span class="when">Nov 2025 – Oct 2026</span></div>
@@ -57,8 +66,7 @@
     <li>Built managed PostgreSQL and MongoDB on Kubernetes operators: provisioning, storage resize, scaling, hibernate and resume, and teardown. Isolated tenant networks with network policy.</li>
     <li>Built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
     <li>Designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, and per-organization provider credentials in a secrets manager. It mirrors Kubernetes RBAC and OpenStack roles, so tenants share resources without extra load on the infrastructure.</li>
-    <li>Redesigned tenant onboarding: replaced the saga with an activation coordinator that has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states.</li>
-    <li>Built the team’s central documentation, published from every repository by a scheduled CI job. Wrote 22 architecture decision records.</li>
+    <li>Redesigned tenant onboarding: replaced the saga with an activation coordinator that has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states. Wrote 22 architecture decision records.</li>
   </ul>
 
   <div class="row role"><span>Backend intern</span><span class="when">Nov 2024 – Apr 2025</span></div>
@@ -79,9 +87,10 @@
   <table>
     <tr><td>Backend</td><td>Python, Django, DRF, Celery, PostgreSQL, MongoDB, Redis, RabbitMQ, REST APIs, pytest</td></tr>
     <tr><td>Platform</td><td>Kubernetes, OpenStack, Helm, Argo CD (GitOps), Docker, Ansible, GitLab CI, Linux</td></tr>
+    <tr><td>Cloud</td><td>Google Cloud (Cloud Run, Cloud Build), Firebase (Auth, Firestore, Hosting)</td></tr>
     <tr><td>Security</td><td>Multi-tenant isolation, RBAC, policy-based authorization, secrets management, network policy</td></tr>
     <tr><td>Design</td><td>Bounded contexts, reconcile loops, idempotent APIs, transactional outbox, ADRs</td></tr>
-    <tr><td>Also</td><td>React, TypeScript, Vue, C</td></tr>
+    <tr><td>Also</td><td>Node.js, Express, React, TypeScript, Vue, Vitest, Playwright, C</td></tr>
     <tr><td>Languages</td><td>Darija (native) · Arabic (C1) · English (B2) · French (B2)</td></tr>
   </table>
 </body>
