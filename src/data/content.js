@@ -45,11 +45,14 @@ export const HERO = {
 export const ABOUT = {
   title: "Hello, I am Hamza.",
   line: "I work on the side of the product nobody sees.",
-  text: "Python and Django control planes, Kubernetes, OpenStack, identity and GitOps. I joined AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, as an intern and built its first app platform. I came back as a backend developer with a plan to grow it into CI/CD, managed databases, object storage and one IAM, and AZUL Cloud opened to public beta in June 2026. The architecture and designs are mine; coding agents help me write the code. I also ship interfaces in React and Vue, so I know what the platform is for.",
+  text: "Python and Django control planes, Kubernetes, OpenStack, identity and GitOps. I joined AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, as an intern and built its first app platform. I came back as a backend developer with a plan to grow it into CI/CD, managed databases, object storage and one IAM, and AZUL Cloud opened to public beta in June 2026. I also ship interfaces in React and Vue, so I know what the platform is for.",
   facts: [
     { label: "Now", value: OPEN_TO },
     { label: "Focus", value: "Python backend · DevOps · platform" },
-    { label: "Trained", value: "1337 Coding School · MIP at FST Fès" },
+    {
+      label: "Trained",
+      value: "1337 Coding School · Licence Technique, FST Fès",
+    },
   ],
   surface: "React · TS · Vue",
   underneath: "Python · Django · Kubernetes · OpenStack",
@@ -84,30 +87,30 @@ export const EXPERIENCE = {
   mine: ["IAM", "Apps", "Databases", "Network", "Storage"],
   numbers: [
     { value: "5", label: "services I built" },
-    { value: "21", label: "months on AZUL" },
+    { value: "18", label: "months on AZUL" },
     { value: "22", label: "architecture decisions" },
     { value: "2026", label: "public beta" },
   ],
   details: [
     {
       title: "The first app platform",
-      text: "As an intern: apps from source to running on raw Kubernetes (deployments, services, Traefik ingress), built with kpack buildpacks, with build and runtime logs and a web terminal into the app.",
+      text: "As an intern: apps from source to running on raw Kubernetes (deployments, services, ingress), built with cloud-native buildpacks, with build and runtime logs and a web terminal into the app.",
     },
     {
       title: "From hosting to CI/CD",
-      text: "Came back with a plan to make it a CI/CD platform, and built it: Helm templates rendered by the Django control plane and deployed through Argo CD, with Celery carrying releases and events so nothing is lost on a restart.",
+      text: "Came back with a plan to make it a CI/CD platform, and built it: deployment templates rendered by the Django control plane and delivered through GitOps, with a task queue carrying releases and events so nothing is lost on a restart.",
     },
     {
       title: "Managed databases and networking",
-      text: "PostgreSQL on CloudNativePG and MongoDB on Percona: provisioning, storage resize, scaling, hibernate and resume. Tenant networks on Cilium policies.",
+      text: "PostgreSQL and MongoDB run by Kubernetes operators: provisioning, storage resize, scaling, hibernate and resume. Tenant networks isolated by network policy.",
     },
     {
       title: "Object storage",
-      text: "S3 buckets on OpenStack Swift, with per-project S3 credentials and signed temporary URLs.",
+      text: "S3-compatible buckets on OpenStack, with per-project S3 credentials and signed temporary URLs.",
     },
     {
       title: "Identity and authorization",
-      text: "An IAM service built from scratch: organizations, invitations and membership, one authorize API on OPA, provider credentials per organization in Vault. It mirrors Kubernetes RBAC and OpenStack roles, so people share resources without adding load on the infrastructure.",
+      text: "An IAM service built from scratch: organizations, invitations and membership, one authorize API backed by a policy engine, provider credentials per organization in a secrets manager. It mirrors Kubernetes RBAC and OpenStack roles, so people share resources without adding load on the infrastructure.",
     },
     {
       title: "Tenant onboarding, redesigned",
@@ -115,7 +118,7 @@ export const EXPERIENCE = {
     },
     {
       title: "One home for the docs",
-      text: "The team’s central documentation: a scheduled GitLab job pulls each repository’s docs when they change and publishes them in one place.",
+      text: "The team’s central documentation: a scheduled CI job pulls each repository’s docs when they change and publishes them in one place.",
     },
     {
       title: "How I work",
@@ -239,8 +242,8 @@ export const SKILLS = [
     layer: "Delivery",
     color: "#E0234E",
     description:
-      "Delivery as code: GitOps with ArgoCD, Terraform, Ansible, kpack buildpacks and GitLab CI.",
-    stack: ["ArgoCD", "Terraform", "Ansible", "GitLab CI", "Helm"],
+      "Delivery as code: GitOps with Argo CD, Helm, Terraform, Ansible and GitLab CI.",
+    stack: ["Argo CD", "Terraform", "Ansible", "GitLab CI", "Helm"],
   },
   {
     id: "platform",
@@ -248,8 +251,8 @@ export const SKILLS = [
     layer: "Ground",
     color: "#61DAFB",
     description:
-      "Kubernetes, OpenStack and the layers under them: Cilium, Rook-Ceph, Harbor, Vault and per-tenant networking.",
-    stack: ["Kubernetes", "OpenStack", "Cilium", "Rook-Ceph", "Vault"],
+      "Kubernetes, OpenStack and the layers under them: networking, storage, registries, secrets and per-tenant isolation.",
+    stack: ["Kubernetes", "OpenStack", "Linux", "Docker", "Networking"],
   },
 ];
 
