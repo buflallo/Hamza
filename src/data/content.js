@@ -16,7 +16,7 @@ export const CONTACT_EMAIL = "ha.lachqar@gmail.com";
 export const CV_URL = "cv.pdf"; // the public copy: no phone number
 
 export const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/hamza-lachqar/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hamza-lachkar/" },
   { label: "GitHub", href: "https://github.com/buflallo/" },
   { label: "Instagram", href: "https://www.instagram.com/hmazi96/" },
 ];
