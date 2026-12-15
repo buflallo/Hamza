@@ -242,8 +242,8 @@ export const SKILLS = [
     layer: "Delivery",
     color: "#E0234E",
     description:
-      "Delivery as code: GitOps with Argo CD, Helm, Terraform, Ansible and GitLab CI.",
-    stack: ["Argo CD", "Terraform", "Ansible", "GitLab CI", "Helm"],
+      "Delivery as code: GitOps with Argo CD, Helm, Ansible and GitLab CI.",
+    stack: ["Argo CD", "Ansible", "GitLab CI", "Helm"],
   },
   {
     id: "platform",
