@@ -59,7 +59,6 @@
     <li>Built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
     <li>Designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, and per-organization provider credentials in a secrets manager. It mirrors Kubernetes RBAC and OpenStack roles, so tenants share resources without extra load on the infrastructure.</li>
     <li>Redesigned tenant onboarding: replaced the saga with an activation coordinator that has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states. Wrote 22 architecture decision records.</li>
-    <li>Did reliability work on the services I built during the re-architecture to domain-driven design and bounded contexts, decoupling services that did not depend on each other.</li>
     <li>Ran the release engine through about 795 releases over six weeks of internal testing, with job dispatch at p50 0.2 s and p95 1.3 s.</li>
     <li>Worked through a lease-contention bug that delayed a release by 859 s, and reviewed the targeted-retry fix that dispatched it 14.2 s after the lease cleared, without false failures.</li>
   </ul>
