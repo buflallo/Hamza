@@ -59,7 +59,7 @@
     <li>Designed and built IAM: organization membership and invitations, policy-based authorization, and per-organization provider credentials, with authorization reflected in Kubernetes RBAC and OpenStack roles.</li>
     <li>Reworked tenant onboarding around an activation coordinator spanning IaaS/OpenStack and PaaS/Kubernetes, with shared lifecycle state. Authored 22 architecture decision records.</li>
     <li>Ran the release engine on production racks during six weeks of internal testing: about 795 releases, with dispatch latency of p50 0.2 s and p95 1.3 s.</li>
-    <li>Investigated a no-fault 859 s release delay caused by tenant-network reconciliation deferral; reviewed the bounded-retry fix, whose live probe dispatched 14.2 s after the lease cleared.</li>
+    <li>Investigated an 859 s release delay: dispatch waited on a held tenant-network lease with no retry until a stale-lease sweep; reviewed the bounded-retry fix, which dispatched 14.2 s after the lease cleared in a live test.</li>
   </ul>
 
   <div class="row role"><span>Backend intern</span><span class="when">Nov 2024 – Apr 2025</span></div>
