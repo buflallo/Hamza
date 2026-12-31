@@ -7,22 +7,22 @@
      Public copy: no phone number. Keep claims in step with src/data/content.js.
      No named components of the AZUL stack beyond Kubernetes and OpenStack. -->
 <style>
-  @page { size: A4; margin: 12mm 14mm; }
+  @page { size: A4; margin: 10mm 13mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 9.3pt/1.38 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
+  body { font: 9.5pt/1.34 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
   h1 { font-size: 21pt; letter-spacing: .04em; }
   .title { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: #444; margin-top: 2px; }
   .contact { margin-top: 6px; color: #333; }
   .contact a { color: inherit; text-decoration: none; }
-  .summary { margin-top: 10px; }
+  .summary { margin-top: 8px; }
   h2 { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1.2px solid #1b1b1b;
-       padding-bottom: 2px; margin: 11px 0 6px; }
+       padding-bottom: 2px; margin: 9px 0 5px; }
   .org { font-weight: 700; }
   .row { display: flex; justify-content: space-between; align-items: baseline; }
   .role { font-weight: 600; margin-top: 6px; }
   .when { color: #444; white-space: nowrap; padding-left: 12px; }
   ul { margin: 3px 0 0 14px; }
-  li { margin-bottom: 2.5px; }
+  li { margin-bottom: 2px; }
   .edu + .edu { margin-top: 6px; }
   ul + .row:not(.role) { margin-top: 9px; }
   .muted { color: #444; }
@@ -33,7 +33,7 @@
 </head>
 <body>
   <h1>HAMZA LACHKAR</h1>
-  <div class="title">Platform &amp; backend engineer · Python, Kubernetes, OpenStack</div>
+  <div class="title">Platform engineer · Python, Kubernetes, OpenStack</div>
   <div class="contact">
     Meknes, Morocco · <a href="mailto:ha.lachqar@gmail.com">ha.lachqar@gmail.com</a> ·
     <a href="https://hlachkar.mooo.com">hlachkar.mooo.com</a> ·
@@ -42,9 +42,9 @@
   </div>
 
   <p class="summary">
-    Platform and backend engineer. I built the app platform, managed databases, networking, object storage
-    and identity services of AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, which
-    announced its public beta in June 2026. I design multi-tenant Python control planes on Kubernetes and OpenStack. Also co-founded Rewarz (formerly RoketLead), an early-stage platform on Google Cloud.
+    Platform engineer building multi-tenant control planes on Kubernetes and OpenStack. At AZUL Cloud (UM6P), I built
+    five platform services spanning app delivery, managed databases, networking, object storage and identity. AZUL
+    announced its public beta in June 2026; I also co-founded Rewarz, an early-stage platform on Google Cloud.
   </p>
 
   <h2>Experience</h2>
@@ -52,26 +52,26 @@
 
   <div class="row role"><span>Backend developer</span><span class="when">Nov 2025 – Oct 2026</span></div>
   <ul>
-    <li>Built five of the platform’s services on a five-person team: app platform, managed databases, networking, object storage and IAM, each shipped through its own GitLab CI pipeline, as were the platform docs. The infra team helped secure, automate and maintain the Kubernetes operators they run on.</li>
-    <li>Proposed and built the move from app hosting to CI/CD: deployment templates rendered by the Django control plane and delivered through GitOps, with a Celery task queue (Redis broker) carrying releases and events so nothing is lost on a restart.</li>
-    <li>Built managed PostgreSQL and MongoDB on Kubernetes operators: provisioning, storage resize, scaling, hibernate and resume, and teardown. Isolated tenant networks with network policy.</li>
-    <li>Built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
-    <li>Designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, and per-organization provider credentials in a secrets manager. It mirrors Kubernetes RBAC and OpenStack roles, so tenants share resources without extra load on the infrastructure.</li>
-    <li>Redesigned tenant onboarding: replaced the saga with an activation coordinator that has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states. Wrote 22 architecture decision records.</li>
-    <li>Ran the release engine on production racks at Atlas Cloud Services through about 795 releases over six weeks of internal testing, with job dispatch at p50 0.2 s and p95 1.3 s.</li>
-    <li>Worked through a lease-contention bug that delayed a release by 859 s, and reviewed the targeted-retry fix that dispatched it 14.2 s after the lease cleared, without false failures.</li>
+    <li>On a five-person team, built five AZUL Cloud services—app platform, managed databases, networking, object storage and IAM—shipped each through its own GitLab CI pipeline, and built centralized docs publishing. Partnered with the infrastructure team on the Kubernetes operators they run on.</li>
+    <li>Proposed and built the CI/CD release path: Django-rendered deployment templates delivered through GitOps, with Celery/Redis dispatch backed by durable fulfillment records and reconciliation-based recovery.</li>
+    <li>Built PostgreSQL and MongoDB lifecycle operations on Kubernetes operators (provisioning, resize, scale, hibernate/resume and teardown); implemented tenant-scoped network membership and policy reconciliation.</li>
+    <li>Built S3-compatible object storage on OpenStack, including buckets, per-project S3 credentials and signed temporary URLs.</li>
+    <li>Designed and built IAM: organization membership and invitations, policy-based authorization, and per-organization provider credentials, with authorization reflected in Kubernetes RBAC and OpenStack roles.</li>
+    <li>Reworked tenant onboarding around an activation coordinator spanning IaaS/OpenStack and PaaS/Kubernetes, with shared lifecycle state. Authored 22 architecture decision records.</li>
+    <li>Ran the release engine on production racks during six weeks of internal testing: about 795 releases, with dispatch latency of p50 0.2 s and p95 1.3 s.</li>
+    <li>Investigated a no-fault 859 s release delay caused by tenant-network reconciliation deferral; reviewed the bounded-retry fix, whose live probe dispatched 14.2 s after the lease cleared.</li>
   </ul>
 
   <div class="row role"><span>Backend intern</span><span class="when">Nov 2024 – Apr 2025</span></div>
   <ul>
-    <li>Built the platform’s first version: apps from source to running on Kubernetes (deployments, services, ingress), built with cloud-native buildpacks, with build and runtime logs and a web terminal into each app.</li>
+    <li>Built the platform’s first version, taking apps from source to Kubernetes deployments with cloud-native buildpacks, ingress, build/runtime logs and an in-browser terminal.</li>
   </ul>
 
   <div class="row"><span class="org">Rewarz (formerly RoketLead) · Affiliate platform for Moroccan e-commerce (early stage)</span><span class="when">Morocco</span></div>
   <div class="row role"><span>Co-founder, part-time</span><span class="when">Nov 2026 – present</span></div>
   <ul>
-    <li>Building a platform where shops pay creators a commission only on sales validated at the till or at order confirmation, on Google Cloud: keyless deploys through service-account impersonation, Zurich region for Moroccan data-protection rules, and a sandboxed self-hosted CI runner.</li>
-    <li>Lead an AI-agent development workflow: I set the architecture, coding agents write the code, and every change passes my review and merge gates.</li>
+    <li>Building an affiliate platform where creator commissions are paid only on sales validated at checkout or order confirmation.</li>
+    <li>Set up Google Cloud keyless deploys through service-account impersonation and a self-hosted CI runner sandboxed without sudo or host access and capped for CPU/memory; lead an AI-agent workflow with architecture ownership and review/merge gates.</li>
   </ul>
 
   <h2>Education</h2>
@@ -91,7 +91,6 @@
     <tr><td>Cloud</td><td>Google Cloud (Cloud Run, Cloud Build, Firestore)</td></tr>
     <tr><td>Security</td><td>Multi-tenant isolation, RBAC, policy-based authorization, secrets management, network policy</td></tr>
     <tr><td>Design</td><td>Bounded contexts, reconcile loops, idempotent APIs, transactional outbox, ADRs</td></tr>
-    <tr><td>Also</td><td>Vitest, Playwright</td></tr>
     <tr><td>Languages</td><td>Darija (native) · Arabic (C1) · English (B2) · French (B2)</td></tr>
   </table>
 </body>
