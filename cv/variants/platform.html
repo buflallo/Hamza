@@ -41,26 +41,25 @@
     <a href="https://github.com/buflallo">github.com/buflallo</a>
   </div>
   <p class="summary">
-    Platform engineer: I build the foundations other engineers ship on. At AZUL Cloud, the sovereign cloud of
-    Mohammed VI Polytechnic University, I built the app platform, managed databases, object storage and identity
-    services on Kubernetes and OpenStack, and wrote 22 architecture decision records. I work with coding agents
-    every day and review everything they produce. Part-time co-founder of Rewarz (formerly RoketLead), an
-    early-stage platform I am building on Google Cloud.
+    Platform engineer who builds multi-tenant control planes on Kubernetes and OpenStack: the foundations other
+    engineers ship on. At AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, I built the app
+    platform, managed databases, object storage and identity services. I work with coding agents every day and
+    review everything they produce. Part-time co-founder of Rewarz (formerly RoketLead), built on Google Cloud.
   </p>
 
   <h2>Experience</h2>
-  <div class="row"><span class="org">AZUL Cloud · College of Computing, Mohammed VI Polytechnic University (UM6P)</span><span class="when">Benguerir</span></div>
+  <div class="row"><span class="org">AZUL Cloud · College of Computing, Mohammed VI Polytechnic University (UM6P)</span><span class="when">Ben Guerir</span></div>
 
   <div class="row role"><span>Backend developer</span><span class="when">Nov 2025 – Oct 2026</span></div>
   <ul>
-    <li>Proposed and built the move from app hosting to CI/CD: reusable deployment templates rendered by the Django control plane and delivered through GitOps, with a Celery task queue (Redis broker) carrying releases and events so nothing is lost on a restart.</li>
-    <li>Designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, and per-organization provider credentials in a secrets manager. It mirrors Kubernetes RBAC and OpenStack roles, so tenants share resources without extra load on the infrastructure.</li>
-    <li>Built managed PostgreSQL and MongoDB on Kubernetes operators as shared services: provisioning, storage resize, scaling, hibernate and resume, and teardown. Isolated tenant networks with network policy.</li>
-    <li>Built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
-    <li>Shipped each of my five services through its own GitLab CI pipeline, and built the CI job that publishes every repository’s docs in one place for the engineers using the platform.</li>
-    <li>Redesigned tenant onboarding: replaced the saga with an activation coordinator that has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states.</li>
-    <li>Ran the release engine through about 795 releases over six weeks of internal testing, with job dispatch at p50 0.2 s and p95 1.3 s.</li>
-    <li>Worked through a lease-contention bug that delayed a release by 859 s, and reviewed the targeted-retry fix that dispatched it 14.2 s after the lease cleared, without false failures.</li>
+    <li><b>Delivery:</b> proposed and built the move from app hosting to CI/CD: reusable deployment templates rendered by the Django control plane and delivered through GitOps, with a Celery task queue (Redis broker) carrying releases and events so nothing is lost on a restart.</li>
+    <li><b>Delivery:</b> shipped each of my services through its own GitLab CI pipeline, and built the CI job that publishes every repository’s docs in one place for the engineers using the platform.</li>
+    <li><b>Data:</b> built managed PostgreSQL and MongoDB on Kubernetes operators as shared services: provisioning, storage resize, scaling, hibernate and resume, teardown. Isolated tenant networks with network policy.</li>
+    <li><b>Data:</b> built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
+    <li><b>Identity:</b> designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, per-organization provider credentials in a secrets manager, mirrored onto Kubernetes RBAC and OpenStack roles.</li>
+    <li><b>Identity:</b> redesigned tenant onboarding: an activation coordinator has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states. Wrote 22 ADRs.</li>
+    <li><b>Reliability:</b> ran the release engine through about 795 releases over six weeks of internal testing, with job dispatch at p50 0.2 s and p95 1.3 s.</li>
+    <li><b>Reliability:</b> worked through a lease-contention bug that delayed a release by 859 s, and reviewed the targeted-retry fix that dispatched it 14.2 s after the lease cleared, without false failures.</li>
   </ul>
 
   <div class="row role"><span>Backend intern</span><span class="when">Nov 2024 – Apr 2025</span></div>
@@ -71,8 +70,8 @@
   <div class="row"><span class="org">Rewarz (formerly RoketLead) · Affiliate platform for Moroccan e-commerce (early stage)</span><span class="when">Morocco</span></div>
   <div class="row role"><span>Co-founder, part-time</span><span class="when">Nov 2026 – present</span></div>
   <ul>
-    <li>Designing and building the platform on Google Cloud: keyless deploys through service-account impersonation, region chosen for data-protection rules.</li>
-    <li>Run a self-hosted CI runner that I isolated after a security review.</li>
+    <li>Building a platform where shops pay creators a commission only on sales validated at the till or at order confirmation.</li>
+    <li>Google Cloud with keyless deploys through service-account impersonation, in the Zurich region for Moroccan data-protection rules; a self-hosted CI runner sandboxed with no sudo, no host access and CPU and memory limits.</li>
     <li>Lead an AI-agent development workflow: I set the architecture, coding agents write the code, and every change passes my review and merge gates.</li>
   </ul>
 
@@ -80,7 +79,7 @@
   <div class="edu">
     <div class="row"><span class="org">1337 Coding School (42 network), IT solutions designer and developer, level 15.80</span><span class="when">2021 – 2024</span></div>
     <div class="row"><span>Second period on the curriculum</span><span class="when">Jun – Oct 2025</span></div>
-    <div class="muted">Inception-of-Things (K3s, K3d, Argo CD), Cloud-1 (Ansible), Cybersecurity piscine, Minishell, Webserv, cub3D, ft_transcendence.</div>
+    <div class="muted">Inception-of-Things (K3s, K3d, Argo CD), Cloud-1 (Ansible), Cybersecurity piscine, Minishell and cub3D (C), Webserv (C++), ft_transcendence.</div>
   </div>
   <div class="edu">
     <div class="row"><span class="org">Licence Technique (bachelor’s degree), Mathematics and Computer Science, FST Fès</span><span class="when">2018 – 2021</span></div>
