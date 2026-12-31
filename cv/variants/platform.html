@@ -7,22 +7,22 @@
      Public copy: no phone number. Keep claims in step with src/data/content.js.
      No named components of the AZUL stack beyond Kubernetes and OpenStack. -->
 <style>
-  @page { size: A4; margin: 10mm 13mm; }
+  @page { size: A4; margin: 9mm 13mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 9.5pt/1.34 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
+  body { font: 9.5pt/1.32 "Helvetica Neue", Arial, sans-serif; color: #1b1b1b; }
   h1 { font-size: 21pt; letter-spacing: .04em; }
   .title { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: #444; margin-top: 2px; }
   .contact { margin-top: 6px; color: #333; }
   .contact a { color: inherit; text-decoration: none; }
   .summary { margin-top: 8px; }
   h2 { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1.2px solid #1b1b1b;
-       padding-bottom: 2px; margin: 9px 0 5px; }
+       padding-bottom: 2px; margin: 8px 0 4px; }
   .org { font-weight: 700; }
   .row { display: flex; justify-content: space-between; align-items: baseline; }
   .role { font-weight: 600; margin-top: 6px; }
   .when { color: #444; white-space: nowrap; padding-left: 12px; }
   ul { margin: 3px 0 0 14px; }
-  li { margin-bottom: 2px; }
+  li { margin-bottom: 1.5px; }
   .edu + .edu { margin-top: 6px; }
   ul + .row:not(.role) { margin-top: 9px; }
   .muted { color: #444; }
@@ -41,10 +41,11 @@
     <a href="https://github.com/buflallo">github.com/buflallo</a>
   </div>
   <p class="summary">
-    Platform engineer building multi-tenant control planes on Kubernetes and OpenStack. At AZUL Cloud (UM6P), I built
-    five platform services spanning app delivery, managed databases, networking, object storage and identity. AZUL
-    announced its public beta in June 2026. I use coding agents every day and review everything they produce, and
-    co-founded Rewarz, an early-stage platform on Google Cloud.
+    Platform engineer building multi-tenant control planes on Kubernetes and OpenStack: the foundations other
+    engineers ship on. At AZUL Cloud (UM6P), I built five services spanning app delivery, managed databases,
+    networking, object storage and identity. AZUL announced its public beta in June 2026. I use coding agents every
+    day and review everything they produce. Part-time co-founder of Rewarz (formerly RoketLead), an early-stage
+    platform on Google Cloud.
   </p>
 
   <h2>Experience</h2>
@@ -52,14 +53,14 @@
 
   <div class="row role"><span>Backend developer</span><span class="when">Nov 2025 – Oct 2026</span></div>
   <ul>
-    <li>On a five-person team, built five AZUL Cloud services—app platform, managed databases, networking, object storage and IAM—shipped each through its own GitLab CI pipeline, and built centralized docs publishing. Partnered with the infrastructure team on the Kubernetes operators they run on.</li>
-    <li>Proposed and built the CI/CD release path: Django-rendered deployment templates delivered through GitOps, with Celery/Redis dispatch backed by durable fulfillment records and reconciliation-based recovery.</li>
-    <li>Built PostgreSQL and MongoDB lifecycle operations on Kubernetes operators (provisioning, resize, scale, hibernate/resume and teardown); implemented tenant-scoped network membership and policy reconciliation.</li>
+    <li>Proposed and built the CI/CD release path: reusable deployment templates rendered by the Django control plane and delivered through GitOps, with Celery/Redis dispatch backed by durable fulfillment records and reconciliation-based recovery.</li>
+    <li>Designed and built IAM: organization membership and invitations, policy-based authorization, and per-organization provider credentials in a secrets manager, reflected in Kubernetes RBAC and OpenStack roles. Implemented tenant-scoped network membership and policy reconciliation.</li>
+    <li>On a five-person team, built five AZUL Cloud services—app platform, managed databases, networking, object storage and IAM—shipped each through its own GitLab CI pipeline, built centralized docs publishing, and authored 22 architecture decision records. Partnered with the infrastructure team on the Kubernetes operators they run on.</li>
+    <li>Built PostgreSQL and MongoDB lifecycle operations on Kubernetes operators (provisioning, resize, scale, hibernate/resume and teardown).</li>
     <li>Built S3-compatible object storage on OpenStack, including buckets, per-project S3 credentials and signed temporary URLs.</li>
-    <li>Designed and built IAM: organization membership and invitations, policy-based authorization, and per-organization provider credentials, with authorization reflected in Kubernetes RBAC and OpenStack roles.</li>
-    <li>Reworked tenant onboarding around an activation coordinator spanning IaaS/OpenStack and PaaS/Kubernetes, with shared lifecycle state. Authored 22 architecture decision records.</li>
+    <li>Reworked tenant onboarding around an activation coordinator spanning IaaS/OpenStack and PaaS/Kubernetes, with shared lifecycle state.</li>
     <li>Ran the release engine on production racks during six weeks of internal testing: about 795 releases, with dispatch latency of p50 0.2 s and p95 1.3 s.</li>
-    <li>Investigated an 859 s release delay: dispatch waited on a held tenant-network lease with no retry until a stale-lease sweep; reviewed the bounded-retry fix, which dispatched 14.2 s after the lease cleared in a live test.</li>
+    <li>Kept a no-fault release-delay regression visible rather than widening its timeout: investigated an 859 s stall behind tenant-network lease contention and reviewed the bounded-retry fix, which dispatched 14.2 s after lease release in a live probe.</li>
   </ul>
 
   <div class="row role"><span>Backend intern</span><span class="when">Nov 2024 – Apr 2025</span></div>
@@ -71,7 +72,7 @@
   <div class="row role"><span>Co-founder, part-time</span><span class="when">Nov 2026 – present</span></div>
   <ul>
     <li>Building an affiliate platform where creator commissions are paid only on sales validated at checkout or order confirmation.</li>
-    <li>Set up Google Cloud keyless deploys through service-account impersonation and a self-hosted CI runner sandboxed without sudo or host access and capped for CPU/memory; lead an AI-agent workflow with architecture ownership and review/merge gates.</li>
+    <li>Set up Google Cloud keyless deploys through service-account impersonation, selected the Zurich region to support Moroccan data-protection requirements, and sandboxed the self-hosted CI runner without sudo or host access and with CPU/memory limits. Lead an AI-agent workflow with architecture ownership and review/merge gates.</li>
   </ul>
 
   <h2>Education</h2>
