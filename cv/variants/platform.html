@@ -42,8 +42,8 @@
   </div>
   <p class="summary">
     Platform engineer who builds multi-tenant control planes on Kubernetes and OpenStack: the foundations other
-    engineers ship on. At AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, I built the app
-    platform, managed databases, object storage and identity services. I work with coding agents every day and
+    engineers ship on. At AZUL Cloud, the sovereign cloud of Mohammed VI Polytechnic University, I built five of its
+    services: app platform, managed databases, networking, object storage and identity. Public beta announced in June 2026. I work with coding agents every day and
     review everything they produce. Part-time co-founder of Rewarz (formerly RoketLead), built on Google Cloud.
   </p>
 
@@ -54,11 +54,11 @@
   <ul>
     <li><b>Delivery:</b> proposed and built the move from app hosting to CI/CD: reusable deployment templates rendered by the Django control plane and delivered through GitOps, with a Celery task queue (Redis broker) carrying releases and events so nothing is lost on a restart.</li>
     <li><b>Delivery:</b> shipped each of my services through its own GitLab CI pipeline, and built the CI job that publishes every repository’s docs in one place for the engineers using the platform.</li>
-    <li><b>Data:</b> built managed PostgreSQL and MongoDB on Kubernetes operators as shared services: provisioning, storage resize, scaling, hibernate and resume, teardown. Isolated tenant networks with network policy.</li>
+    <li><b>Data:</b> built managed PostgreSQL and MongoDB as shared services (provisioning, storage resize, scaling, hibernate and resume, teardown) on Kubernetes operators the infra team helped secure, automate and maintain. Isolated tenant networks with network policy.</li>
     <li><b>Data:</b> built S3-compatible object storage on OpenStack: buckets, per-project S3 credentials and signed temporary URLs.</li>
     <li><b>Identity:</b> designed and built the IAM service from scratch: organizations, invitations and membership, one policy-based authorize API, per-organization provider credentials in a secrets manager, mirrored onto Kubernetes RBAC and OpenStack roles.</li>
     <li><b>Identity:</b> redesigned tenant onboarding: an activation coordinator has the IaaS side set up OpenStack and the PaaS side set up Kubernetes, tracked through one set of activation states. Wrote 22 ADRs.</li>
-    <li><b>Reliability:</b> ran the release engine through about 795 releases over six weeks of internal testing, with job dispatch at p50 0.2 s and p95 1.3 s.</li>
+    <li><b>Reliability:</b> ran the release engine on production racks at Atlas Cloud Services through about 795 releases over six weeks of internal testing, with job dispatch at p50 0.2 s and p95 1.3 s.</li>
     <li><b>Reliability:</b> worked through a lease-contention bug that delayed a release by 859 s, and reviewed the targeted-retry fix that dispatched it 14.2 s after the lease cleared, without false failures.</li>
   </ul>
 
